@@ -1,27 +1,17 @@
 package com.example.bt91011;
 
-import java.util.Scanner;
-
 public class SachGiaoKhoa extends Sach {
     private String tinhTrang; // "moi" hoặc "cu"
 
     public SachGiaoKhoa() {}
 
-    @Override
-    public void nhapSach(Scanner scanner) {
-        super.nhapSach(scanner);
-        System.out.print("Nhập tình trạng (moi/cu): ");
-        this.tinhTrang = scanner.nextLine();
+    public SachGiaoKhoa(String maSach, String nhaXuatBan, double donGia, int soLuong, String tinhTrang) {
+        super(maSach, nhaXuatBan, donGia, soLuong);
+        this.tinhTrang = tinhTrang;
     }
 
     @Override
-    public void xuatSach() {
-        super.xuatSach();
-        System.out.printf("%-10s %-15.2f\n", tinhTrang, thanhTien());
-    }
-
-    @Override
-    public double thanhTien() {
+    public double tinhThanhTien() {
         if (tinhTrang.equalsIgnoreCase("moi")) {
             return soLuong * donGia;
         } else {

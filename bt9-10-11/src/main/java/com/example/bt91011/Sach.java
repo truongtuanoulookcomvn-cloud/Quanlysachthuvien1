@@ -1,47 +1,21 @@
 package com.example.bt91011;
 
-public abstract class Sach {
+public abstract class Sach implements IThanhTien {
     protected String maSach;
-    protected String ngayNhap;
+    protected String nhaXuatBan;
     protected double donGia;
     protected int soLuong;
-    protected String nhaXuatBan;
 
     public Sach() {}
 
-    public Sach(String maSach, String ngayNhap, double donGia, int soLuong, String nhaXuatBan) {
+    public Sach(String maSach, String nhaXuatBan, double donGia, int soLuong) {
         this.maSach = maSach;
-        this.ngayNhap = ngayNhap;
+        this.nhaXuatBan = nhaXuatBan;
         this.donGia = donGia;
         this.soLuong = soLuong;
-        this.nhaXuatBan = nhaXuatBan;
     }
 
-    // Phương thức trừu tượng tính thành tiền
-    public abstract double thanhTien();
-
-    public void nhapSach(java.util.Scanner scanner) {
-        System.out.print("Nhập mã sách: ");
-        this.maSach = scanner.nextLine();
-        System.out.print("Nhập ngày nhập (dd/mm/yyyy): ");
-        this.ngayNhap = scanner.nextLine();
-        System.out.print("Nhập đơn giá: ");
-        this.donGia = Double.parseDouble(scanner.nextLine());
-        System.out.print("Nhập số lượng: ");
-        this.soLuong = Integer.parseInt(scanner.nextLine());
-        System.out.print("Nhập nhà xuất bản: ");
-        this.nhaXuatBan = scanner.nextLine();
-    }
-
-    public void xuatSach() {
-        System.out.printf("%-10s %-15s %-10.2f %-10d %-15s ", maSach, ngayNhap, donGia, soLuong, nhaXuatBan);
-    }
-
-    public String getNhaXuatBan() {
-        return nhaXuatBan;
-    }
-
-    public double getDonGia() {
-        return donGia;
+    public void hienThi() {
+        System.out.print("Mã: " + maSach + " | NXB: " + nhaXuatBan + " | Đơn giá: " + donGia + " | SL: " + soLuong + " | ");
     }
 }
